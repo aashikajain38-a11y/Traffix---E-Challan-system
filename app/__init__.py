@@ -1,0 +1,1 @@
+"""Traffic challan application package."""

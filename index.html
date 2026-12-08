@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local demonstration traffic challan management application.">
+  <meta name="theme-color" content="#10243f">
+  <title>Dashboard · E-Challan Desk</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2310243f' d='M12 2 4 5v7c0 5 3.4 7.6 7.7 9 4.3-1.4 7.3-4 7.3-9V5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button class="skip-link" type="button" id="skipLink">Skip to content</button>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <a class="brand" href="#dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-kicker">City Traffic</span>
+            <span class="brand-title">E-Challan Desk</span>
+            <span class="brand-meta">Local demonstration</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="nav-label">Menu</p>
+      <nav aria-label="Primary">
+        <a class="nav-link" href="#dashboard" data-nav="dashboard" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link inspector-only" href="#challans" data-nav="challans" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+            <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+            <path d="M8 13h8"></path>
+            <path d="M8 17h5"></path>
+          </svg>
+          <span>All Challans</span>
+        </a>
+        <a class="nav-link" href="#check" data-nav="check">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>Citizen Dashboard</span>
+        </a>
+        <a class="nav-link inspector-only" href="#issue" data-nav="issue" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+            <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+            <path d="M12 18v-6"></path>
+            <path d="M9 15h6"></path>
+          </svg>
+          <span>Issue Challan</span>
+        </a>
+        <a class="nav-link inspector-only" href="#audit" data-nav="audit" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h16v16H4z"></path>
+            <path d="M8 8h8M8 12h8M8 16h5"></path>
+          </svg>
+          <span>Audit history</span>
+        </a>
+      </nav>
+      <p class="sidebar-note">Local demonstration only. Do not enter real citizen or payment data.</p>
+    </aside>
+
+    <button class="backdrop" id="backdrop" type="button" aria-label="Close menu" hidden></button>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 18h16"></path>
+          </svg>
+        </button>
+        <div class="topbar-heading">
+          <p class="crumb" id="breadcrumb">Home / Overview</p>
+          <h1 class="page-title" id="pageTitle" tabindex="-1">Dashboard</h1>
+        </div>
+        <div class="profile">
+          <div class="profile-text">
+            <span class="profile-name" id="profileName">Guest</span>
+            <span class="profile-role" id="profileRole">Citizen lookup</span>
+          </div>
+          <div class="avatar" id="profileAvatar" aria-hidden="true">G</div>
+        </div>
+      </header>
+
+      <main class="content" id="content" tabindex="-1">
+        <section class="stack" id="page-dashboard" data-page-panel="dashboard">
+          <h2 class="sr-only">Summary</h2>
+          <div class="stats">
+            <article class="stat">
+              <p class="stat-label">Total Challans</p>
+              <p class="stat-value" id="statTotal">—</p>
+              <p class="stat-note">Active database records</p>
+            </article>
+            <article class="stat">
+              <p class="stat-label">Pending Challans</p>
+              <p class="stat-value" id="statPending">—</p>
+              <p class="stat-note">Outstanding active records</p>
+            </article>
+            <article class="stat">
+              <p class="stat-label">Paid Challans</p>
+              <p class="stat-value" id="statPaid">—</p>
+              <p class="stat-note">Recorded as paid</p>
+            </article>
+            <article class="stat">
+              <p class="stat-label">Outstanding Amount</p>
+              <p class="stat-value" id="statFine">—</p>
+              <p class="stat-note">Pending active fines</p>
+            </article>
+            <article class="stat">
+              <p class="stat-label">Cancelled Challans</p>
+              <p class="stat-value" id="statCancelled">—</p>
+              <p class="stat-note">Kept for audit history</p>
+            </article>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Recent challans</h2>
+              <span id="recentCount" class="hint"></span>
+              <a class="panel-link" href="#challans">View all</a>
+            </div>
+            <div class="table-wrap" id="recentTableWrap">
+              <table class="data-table">
+                <caption class="sr-only">Five most recent challans</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Challan ID</th>
+                    <th scope="col">Vehicle Number</th>
+                    <th scope="col">Violation Type</th>
+                    <th scope="col">Violation Date</th>
+                    <th scope="col" class="num">Fine Amount</th>
+                    <th scope="col">Payment Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty" id="recentEmpty" hidden>
+              <p>Issued challans will appear here.</p>
+              <a class="btn btn-primary" href="#issue">Issue New Challan</a>
+            </div>
+          </section>
+
+          <div class="split">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Violation types</h2>
+              </div>
+              <div class="panel-body">
+                <p class="panel-note">How many saved challans fall under each violation.</p>
+                <div class="chart" id="typeChart"></div>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Quick actions</h2>
+              </div>
+              <div class="panel-body action-list">
+                <p class="panel-note">Common tasks for the desk.</p>
+                <a class="btn btn-primary" href="#issue">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14"></path>
+                    <path d="M5 12h14"></path>
+                  </svg>
+                  Issue New Challan
+                </a>
+                <a class="btn btn-secondary" href="#check">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                  Check Vehicle Challan
+                </a>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="stack" id="page-challans" data-page-panel="challans" hidden>
+          <h2 class="sr-only">Challan register</h2>
+          <div class="panel inspector-only" id="challanRegister" hidden>
+            <form class="toolbar" id="filterForm" role="search" autocomplete="off">
+              <div class="tool-field search-field">
+                <label for="challanSearch">Search</label>
+                <div class="search-box">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                  <input id="challanSearch" type="search" placeholder="Challan number or vehicle number" autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+              <div class="tool-field">
+                <label for="filterStatus">Status</label>
+                <select id="filterStatus">
+                  <option value="">All statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Paid">Paid</option>
+                </select>
+              </div>
+              <div class="tool-field">
+                <label for="filterClearance">Clearance</label>
+                <select id="filterClearance">
+                  <option value="">All clearance</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Cleared">Cleared</option>
+                </select>
+              </div>
+              <div class="tool-field">
+                <label for="filterType">Violation</label>
+                <select id="filterType">
+                  <option value="">All violation types</option>
+                </select>
+              </div>
+              <div class="tool-field">
+                <label for="filterRecordStatus">Record</label>
+                <select id="filterRecordStatus">
+                  <option value="Active">Active records</option>
+                  <option value="Cancelled">Cancelled</option>
+                  <option value="">All records</option>
+                </select>
+              </div>
+              <div class="tool-field">
+                <label for="sortChallans">Sort</label>
+                <select id="sortChallans">
+                  <option value="date-desc">Date (newest)</option>
+                  <option value="date-asc">Date (oldest)</option>
+                  <option value="fine-desc">Fine (high to low)</option>
+                  <option value="fine-asc">Fine (low to high)</option>
+                </select>
+              </div>
+              <div class="tool-field">
+                <label for="dateFrom">From date</label>
+                <input id="dateFrom" type="date">
+              </div>
+              <div class="tool-field">
+                <label for="dateTo">To date</label>
+                <input id="dateTo" type="date">
+              </div>
+              <button class="btn btn-secondary" id="resetFilters" type="button" data-action="reset-filters" hidden>Reset</button>
+            </form>
+            <p class="result-count" id="resultCount" aria-live="polite"></p>
+            <div class="table-wrap" id="challanTableWrap">
+              <table class="data-table">
+                <caption class="sr-only">All challan records</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Challan ID</th>
+                    <th scope="col">Vehicle Number</th>
+                    <th scope="col">Violation Type</th>
+                    <th scope="col">Violation Date</th>
+                    <th scope="col" class="num">Fine Amount</th>
+                    <th scope="col">Payment Status</th>
+                    <th scope="col">Clearance</th>
+                    <th scope="col" class="actions-col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="challanTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty" id="challansEmpty" hidden></div>
+            <div class="panel-foot pagination" id="pagination">
+              <button class="btn btn-secondary" id="previousPage" type="button">Previous</button>
+              <span id="pageSummary" aria-live="polite"></span>
+              <button class="btn btn-secondary" id="nextPage" type="button">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="stack" id="page-check" data-page-panel="check" hidden>
+          <p class="lede">Search by vehicle registration number. This demonstration reveals only challan details and is not an official government service.</p>
+          <div class="panel">
+            <form class="lookup-panel" id="checkForm" novalidate>
+              <div class="lookup-row">
+                <div class="field">
+                  <label for="checkVehicle">Vehicle registration number</label>
+                  <input class="vehicle-input" id="checkVehicle" type="text" placeholder="KA05 MJ 7731" autocomplete="off" spellcheck="false" maxlength="20" enterkeyhint="search" aria-describedby="checkHint checkVehicleError">
+                </div>
+                <button class="btn btn-primary" type="submit">Search Challan</button>
+              </div>
+              <p class="hint" id="checkHint">Example: KA05 MJ 7731</p>
+              <p class="field-error" id="checkVehicleError"></p>
+            </form>
+          </div>
+          <div class="lookup-results" id="checkResults" aria-live="polite"></div>
+        </section>
+
+        <section class="stack inspector-only" id="page-issue" data-page-panel="issue" hidden>
+          <p class="lede">Record a demonstration violation in the local SQL database. Suggested fines are coursework values, not official penalties.</p>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>New challan</h2>
+            </div>
+            <form class="form-grid" id="issueForm" novalidate>
+              <p class="form-note full" id="issueFormHeading">Fields marked <span class="req">*</span> are required.</p>
+              <div class="field">
+                <label for="vehicleNumber">Vehicle registration number <span class="req">*</span></label>
+                <input class="vehicle-input" id="vehicleNumber" name="vehicleNumber" type="text" maxlength="20" autocomplete="off" spellcheck="false" required aria-describedby="vehicleNumberHint vehicleNumberError">
+                <p class="hint" id="vehicleNumberHint">Example: MH12 AB 4582. Spaces are optional.</p>
+                <p class="field-error" id="vehicleNumberError"></p>
+              </div>
+              <div class="field">
+                <label for="violationType">Violation type <span class="req">*</span></label>
+                <select id="violationType" name="violationType" required aria-describedby="violationTypeError">
+                  <option value="">Select a violation</option>
+                </select>
+                <p class="field-error" id="violationTypeError"></p>
+              </div>
+              <div class="field">
+                <label for="violationDate">Violation date <span class="req">*</span></label>
+                <input id="violationDate" name="violationDate" type="datetime-local" required aria-describedby="violationDateError">
+                <p class="field-error" id="violationDateError"></p>
+              </div>
+              <div class="field full">
+                <label for="location">Violation location <span class="req">*</span></label>
+                <input id="location" name="location" type="text" maxlength="80" autocomplete="off" required aria-describedby="locationError">
+                <p class="field-error" id="locationError"></p>
+              </div>
+              <div class="field">
+                <label for="fineAmount">Fine amount (₹) <span class="req">*</span></label>
+                <input id="fineAmount" name="fineAmount" type="number" min="1" max="50000" step="1" inputmode="numeric" required aria-describedby="fineAmountHint fineAmountError">
+                <p class="hint" id="fineAmountHint">Suggested from the violation type. You can edit it. Sample amount only.</p>
+                <p class="field-error" id="fineAmountError"></p>
+              </div>
+              <div class="field full">
+                <label for="remarks">Remarks</label>
+                <textarea id="remarks" name="remarks" maxlength="240" aria-describedby="remarksHint remarksError"></textarea>
+                <p class="hint" id="remarksHint">Optional. Up to 240 characters.</p>
+                <p class="field-error" id="remarksError"></p>
+              </div>
+              <div class="form-actions full">
+                <button class="btn btn-secondary" id="cancelIssue" type="button">Cancel</button>
+                <button class="btn btn-primary" id="submitIssue" type="submit">Issue Challan</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="stack" id="page-audit" data-page-panel="audit" hidden>
+          <p class="lede">History of Inspector demo actions, including challan creation, edits, payments, clearance, and cancellation.</p>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Audit history</h2>
+              <a class="btn btn-secondary" href="/api/audit/export.csv">Export CSV</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption class="sr-only">Recent system audit events</caption>
+                <thead><tr><th scope="col">Time (UTC)</th><th scope="col">Actor</th><th scope="col">Action</th><th scope="col">Record</th><th scope="col">Summary</th></tr></thead>
+                <tbody id="auditTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty" id="auditEmpty" hidden><p>No audit events are available.</p></div>
+          </div>
+        </section>
+
+        <footer class="app-footer">Traffic Violation &amp; E-Challan Management System. Local coursework demonstration; not an official service. Fine amounts are sample values.</footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal" id="detailModal" hidden>
+    <button class="modal-backdrop" type="button" tabindex="-1" data-action="close-detail" aria-label="Close details"></button>
+    <div class="modal-dialog" id="detailDialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle" tabindex="-1">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">Challan details</p>
+          <h2 id="detailTitle"></h2>
+        </div>
+        <button class="icon-btn" type="button" data-action="close-detail" aria-label="Close details">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <dl class="detail-list">
+        <div>
+          <dt>Vehicle number</dt>
+          <dd id="detailVehicle"></dd>
+        </div>
+        <div>
+          <dt>Violation type</dt>
+          <dd id="detailType"></dd>
+        </div>
+        <div>
+          <dt>Violation date</dt>
+          <dd id="detailDate"></dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd id="detailLocation"></dd>
+        </div>
+        <div>
+          <dt>Fine amount</dt>
+          <dd id="detailFine"></dd>
+        </div>
+        <div>
+          <dt>Payment status</dt>
+          <dd id="detailStatus"></dd>
+        </div>
+        <div><dt>Clearance status</dt><dd id="detailClearance"></dd></div>
+        <div><dt>Record status</dt><dd id="detailRecordStatus"></dd></div>
+        <div>
+          <dt>Remarks</dt>
+          <dd class="detail-remarks" id="detailRemarks"></dd>
+        </div>
+        <div><dt>Issued on</dt><dd id="detailIssued"></dd></div>
+      </dl>
+      <p class="fine-print">Recording a demo payment does not contact a payment gateway. Clearance is a separate Inspector action and requires paid status.</p>
+      <div class="modal-foot">
+        <button class="btn btn-danger-ghost" id="detailDelete" type="button" data-action="delete">Cancel challan</button>
+        <button class="btn btn-secondary" id="detailEdit" type="button" data-action="edit">Edit</button>
+        <button class="btn btn-secondary" id="detailToggle" type="button" data-action="toggle">Record demo payment</button>
+        <button class="btn btn-secondary" id="detailClearance" type="button" data-action="clearance">Clear challan</button>
+        <button class="btn btn-primary" type="button" data-action="close-detail">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="confirmModal" hidden>
+    <button class="modal-backdrop" type="button" tabindex="-1" data-action="close-confirm" aria-label="Cancel cancellation"></button>
+    <div class="modal-dialog" id="confirmDialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" tabindex="-1">
+      <div class="modal-head">
+        <h2 id="confirmTitle">Cancel this challan?</h2>
+      </div>
+      <div class="confirm-copy">
+        <p id="confirmMessage"></p>
+        <div class="field">
+          <label for="cancelReason">Cancellation reason</label>
+          <textarea id="cancelReason" minlength="5" maxlength="500" required></textarea>
+          <p class="field-error" id="cancelReasonError"></p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" id="confirmCancel" type="button" data-action="close-confirm">Keep challan</button>
+        <button class="btn btn-danger" id="confirmDelete" type="button" data-action="confirm-delete">Cancel challan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <noscript>This application needs JavaScript to communicate with the application server.</noscript>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
